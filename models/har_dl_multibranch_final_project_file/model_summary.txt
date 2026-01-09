@@ -1,0 +1,74 @@
+>>> model.summary()
+Model: "model"
+__________________________________________________________________________________________________
+ Layer (type)                Output Shape                 Param #   Connected to                  
+==================================================================================================
+ motion_input (InputLayer)   [(None, 128, 6)]             0         []                            
+                                                                                                  
+ conv1d (Conv1D)             (None, 128, 64)              1984      ['motion_input[0][0]']        
+                                                                                                  
+ batch_normalization (Batch  (None, 128, 64)              256       ['conv1d[0][0]']              
+ Normalization)                                                                                   
+                                                                                                  
+ re_lu (ReLU)                (None, 128, 64)              0         ['batch_normalization[0][0]'] 
+                                                                                                  
+ posture_input (InputLayer)  [(None, 128, 3)]             0         []                            
+                                                                                                  
+ conv1d_1 (Conv1D)           (None, 128, 128)             24704     ['re_lu[0][0]']               
+                                                                                                  
+ conv1d_3 (Conv1D)           (None, 128, 32)              512       ['posture_input[0][0]']       
+                                                                                                  
+ batch_normalization_1 (Bat  (None, 128, 128)             512       ['conv1d_1[0][0]']            
+ chNormalization)                                                                                 
+                                                                                                  
+ batch_normalization_3 (Bat  (None, 128, 32)              128       ['conv1d_3[0][0]']            
+ chNormalization)                                                                                 
+                                                                                                  
+ re_lu_1 (ReLU)              (None, 128, 128)             0         ['batch_normalization_1[0][0]'
+                                                                    ]                             
+                                                                                                  
+ re_lu_3 (ReLU)              (None, 128, 32)              0         ['batch_normalization_3[0][0]'
+                                                                    ]                             
+                                                                                                  
+ conv1d_2 (Conv1D)           (None, 128, 128)             49280     ['re_lu_1[0][0]']             
+                                                                                                  
+ conv1d_4 (Conv1D)           (None, 128, 64)              6208      ['re_lu_3[0][0]']             
+                                                                                                  
+ batch_normalization_2 (Bat  (None, 128, 128)             512       ['conv1d_2[0][0]']            
+ chNormalization)                                                                                 
+                                                                                                  
+ batch_normalization_4 (Bat  (None, 128, 64)              256       ['conv1d_4[0][0]']            
+ chNormalization)                                                                                 
+                                                                                                  
+ re_lu_2 (ReLU)              (None, 128, 128)             0         ['batch_normalization_2[0][0]'
+                                                                    ]                             
+                                                                                                  
+ re_lu_4 (ReLU)              (None, 128, 64)              0         ['batch_normalization_4[0][0]'
+                                                                    ]                             
+                                                                                                  
+ global_average_pooling1d (  (None, 128)                  0         ['re_lu_2[0][0]']             
+ GlobalAveragePooling1D)                                                                          
+                                                                                                  
+ global_average_pooling1d_1  (None, 64)                   0         ['re_lu_4[0][0]']             
+  (GlobalAveragePooling1D)                                                                        
+                                                                                                  
+ dropout (Dropout)           (None, 128)                  0         ['global_average_pooling1d[0][
+                                                                    0]']                          
+                                                                                                  
+ dropout_1 (Dropout)         (None, 64)                   0         ['global_average_pooling1d_1[0
+                                                                    ][0]']                        
+                                                                                                  
+ concatenate (Concatenate)   (None, 192)                  0         ['dropout[0][0]',             
+                                                                     'dropout_1[0][0]']           
+                                                                                                  
+ dense (Dense)               (None, 128)                  24704     ['concatenate[0][0]']         
+                                                                                                  
+ dropout_2 (Dropout)         (None, 128)                  0         ['dense[0][0]']               
+                                                                                                  
+ dense_1 (Dense)             (None, 6)                    774       ['dropout_2[0][0]']           
+                                                                                                  
+==================================================================================================
+Total params: 109830 (429.02 KB)
+Trainable params: 108998 (425.77 KB)
+Non-trainable params: 832 (3.25 KB)
+__________________________________________________________________________________________________

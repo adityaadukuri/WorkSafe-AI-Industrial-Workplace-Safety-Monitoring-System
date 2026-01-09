@@ -1,0 +1,14 @@
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Data (entire folder)
+data/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
